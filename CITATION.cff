@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this software using the metadata below. The software and data use
+  the MIT License. The manuscript and documentation use CC BY 4.0.
+type: software
+title: "Convex Quaternary Sextics Are Sums of Squares"
+version: "1.0.0"
+date-released: "2026-12-28"
+authors:
+  - family-names: Kim
+    given-names: Kangsu
+    affiliation: "KΛRMA Research"
+    email: "KARMA082@proton.me"
+    orcid: "https://orcid.org/0009-0003-3133-8151"
+abstract: >-
+  Every convex form of degree six in four real variables is a sum of squares of cubic forms. This settles (4,6), the last of the three cases that Mao and Wang call "the next unexplored low-dimensional cases". Our companion paper settles (3,8) and (5,4).
+  The proof in Lean 4 and Mathlib includes singular forms. A Python verifier checks the finite identities with exact integers.
+license: MIT

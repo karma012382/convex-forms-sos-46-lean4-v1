@@ -1,0 +1,331 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfauthor={Kangsu Kim},pdftitle={Convex Quaternary Sextics Are Sums of Squares}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sos}{\Sigma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{\bfseries Convex Quaternary Sextics\\Are Sums of Squares}
+\author{Kangsu Kim\\ K$\Lambda$RMA Research\\
+\small ORCID 0009-0003-3133-8151\\
+\small\texttt{KARMA082@proton.me}}
+\date{Version 1.0.0 \enspace$\cdot$\enspace December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every convex form of degree six in four real variables is a sum of squares of cubic forms. This settles $(4,6)$, the last of the three cases that Mao and Wang call ``the next unexplored low-dimensional cases.'' Our companion paper settles $(3,8)$ and $(5,4)$.
+We prove a stronger statement
+in balanced coordinates by subtracting a fixed multiple of the spherical
+mean times the sixth power of the norm. A positive linear map on plane
+restrictions of the directional Hessian gives the certificate. Its finite
+average reproduces the original sextic up to two explicit terms. The
+proof, including the singular case, is formalized in Lean with Mathlib.
+\end{abstract}
+
+\section{The inclusion problem}
+Hilbert's classification \cite{hilbert} leaves a gap between nonnegativity
+and sums of squares for quaternary sextics. Blekherman studied the size and
+geometry of this gap \cite{vol,geometry}. Parrilo asked in 2007 (see \cite{mw}) whether convexity
+suffices to guarantee a sum of squares. Blekherman answered the general
+question negatively in sufficiently many variables \cite{convex}.
+Saunderson gave an explicit convex quartic in 272 variables that is
+not a sum of squares \cite{saunderson}.
+
+El Khadir proved the inclusion for quaternary quartics \cite{ek}.
+Zhu, Wei, Zou and Nie \cite{Z} and, separately, Mao and Wang \cite{mw}
+proved it for ternary sextics. Mao and Wang list $(3,8)$, $(4,6)$
+and $(5,4)$ as ``the next unexplored low-dimensional cases''
+\cite[Remark~6.2]{mw}. The first entry counts variables and the second
+gives the degree. Our companion paper \cite{companion} treats $(3,8)$ and
+$(5,4)$.
+
+\begin{theorem}\label{main}
+If $f\in\R[x_1,x_2,x_3,x_4]$ is homogeneous of degree six and convex
+on $\R^4$, then $f=\sum_{i=1}^m g_i^2$ for real homogeneous cubics $g_i$.
+\end{theorem}
+
+Ahmadi and Parrilo \cite[Theorem~5.2]{ap} showed that some convex forms of this size have a Hessian that is not a sum of squares, so the theorem reaches forms that the Hessian test cannot certify.
+
+Write $\sos$ for this cone of sums of squares and $r(x)=x\cdot x$.
+For positive definite $f$ we obtain, after a determinant-one change of
+variables, a form $p$ satisfying
+\begin{equation}\label{margin}
+  73131075\,p-784112\,m(p)\,r^3\in\sos,
+  \qquad m(p)=\E_{\xi\in S^3}p(\xi).
+\end{equation}
+Here the spherical measure has total mass one.
+
+\section{Reduction to balanced forms}
+Evenness and convexity imply $f\ge0$. If $f(z)=0$, then for $0<a<1$
+convexity at $a(x/a)+(1-a)z/(1-a)$ gives $f(x+z)\le a^{-5}f(x)$.
+Let $a$ tend to one and apply the same argument with $-z$ to obtain
+translation invariance. Thus the zeros form a subspace $Z$. Take
+complementary projections $A,B$ onto $Z$ and a complement, respectively.
+The form $q(x)=f(x)+\sum_i(Ax)_i^6$ is positive definite and convex,
+and $q(Bx)=f(x)$. This also handles $f=0$. Linear substitution
+preserves $\sos$, so it suffices to work with positive definite forms.
+
+For a function $g$ define $M(g)$ by the following weighted sum. Here
+$e_i$ denotes a coordinate vector.
+\[
+\begin{array}{lrr}
+\text{vectors}&\text{number}&\text{weight per vector}\\ \hline
+e_i &4&64\\
+e_i\pm e_j,\quad i<j &12&8\\
+(1,\pm1,\pm1,\pm1)&8&1
+\end{array}
+\]
+On homogeneous sextics $M=1536\,m$. Indeed, odd exponents give zero
+and the exponent patterns $(6),(4,2),(2,2,2)$ give $120,24,8$,
+respectively. Equivalently $M((u\cdot x)^6)=120\,r(u)^3$.
+
+Minimize $M(q\circ S)$ over $\det S=1$. Since $q(x)\ge c\,r(x)^3$
+for some $c>0$, the four axis terms bound all columns of $S$ on each
+sublevel set. Closedness gives a minimizer. Set $p=q\circ S$ and
+\[
+  L_p(u,v)=M\big((x\cdot u)\,\partial_v p(x)\big).
+\]
+The shear $x\mapsto x+t(x\cdot u)v$ has determinant one when $u\perp v$.
+Differentiating at zero gives $L_p(u,v)=0$ for such pairs.
+Using $e_i,e_j$ and $e_i+e_j,e_i-e_j$ for $i\ne j$ gives a scalar
+matrix. Euler's identity fixes its trace at $6M(p)$. Thus
+\begin{equation}\label{balance}
+ L_p(x,x)=\tfrac32 M(p)\,r(x).
+\end{equation}
+We call such a form balanced.
+
+\section{A binary factorization}
+\begin{lemma}\label{binary}
+On any two-plane the directional Hessian of a convex sextic satisfies
+\[
+ D^2p(sa+tb)[v,v]=
+ \sum_j\big((s^2 A_{j0}+st A_{j1}+t^2 A_{j2})\cdot v\big)^2
+\]
+for some vectors $A_{jk}\in\R^4$.
+\end{lemma}
+\noindent
+Lemma~\ref{binary} is a case of the biform theorem. See Choi, Lam and
+Reznick \cite[Section~7]{CLR} and Ahmadi and Parrilo \cite[Theorem~5.3]{ap}.
+We give the proof that is formalized in Lean.
+
+\begin{proof}[Proof of Lemma~\ref{binary}]
+Set $s=1$. Let $E$ consist of polynomials in $(t,v)$ of degree at most
+two in $t$ and linear homogeneous in $v$. Evaluation at
+$\{0,1,-1\}\times\{e_1,\ldots,e_4\}$ identifies $E$ with $\R^{12}$.
+Let $\tau$ sum values at those samples. Then $\tau(g^2)$ is the squared
+coordinate norm. The sums of squares from $E$ with $\tau\le1$ form a
+compact convex set, as they are the image of positive semidefinite Gram
+matrices of trace at most one.
+
+Suppose the nonnegative section $F(t,v)=D^2p(a+tb)[v,v]$ lies outside
+the cone. Strictly separate $F/(1+\tau(F))$ from the compact set by
+a functional $\ell$ and threshold $b_0$, with the set on the upper side.
+Since zero belongs to the set, $b_0<0$. Then $L=\ell-b_0\tau$
+satisfies $L(F)<0$ and $L(g^2)>0$ for every nonzero $g\in E$.
+Extend $L$ linearly to all polynomials needed below.
+
+Give $E$ the inner product $L(gh)$. The symmetric operator $T$ defined
+by $\ip{Tg}{h}=L(tgh)$ agrees with multiplication by $t$ whenever
+$tg\in E$. In an orthonormal eigenbasis $b_k$ with eigenvalues
+$\lambda_k$, put $(v_k)_i=\ip{v_i}{b_k}$, with $v_i$ here a coordinate
+function. Splitting $d=d_1+d_2$ with $0\le d_1,d_2\le2$ gives
+\[
+ L(t^d v_i v_j)=\ip{T^{d_1}v_i}{T^{d_2}v_j}
+ =\sum_k\lambda_k^d(v_k)_i(v_k)_j .
+\]
+Consequently $L(F)=\sum_k F(\lambda_k,v_k)\ge0$, a contradiction.
+Homogenization and continuity at $s=0$ prove the assertion.
+\end{proof}
+
+\section{From a plane to cubic squares}
+Fix the first coordinate plane. For an atom
+$F_A(t,v)=((A_0+t A_1+t^2 A_2)\cdot v)^2$, stack the three
+four-vectors as $A$. We construct a map $\mathcal T$ with
+$\mathcal T(F_A)(x)=A^\top B(x)A$, where $B$ is a $12\times12$
+matrix of sextics. The construction has two properties.
+\begin{enumerate}
+\item $B$ is a Gram matrix of cubic polynomial vectors. Hence this
+output belongs to $\sos$ for every $A$.
+\item The $4\times4$ block $B_{kl}$ depends only on $k+l$ for
+$0\le k,l\le2$. Thus the output depends linearly on the coefficients
+of $F_A$, even when a sum admits several different factorizations.
+\end{enumerate}
+Indeed, polarizing in $v$ gives the matrix polynomial
+$\sum_{k,l}t^{k+l}A_k A_l^\top$. Pair its coefficient of $t^j$ with
+the common block of index $j$. Values at $0,\pm1,\pm2$ determine all
+five coefficients. This defines the same linear map for any section.
+
+\section{Exact data for the map}
+The two arrays in \texttt{blocks.json} give integer matrices $G$ and
+row labels $(a,i,(b,c,e))$. Here and below, row and
+coordinate indices start at zero to match the data and Lean. Thus
+$(x_0,x_1,x_2,x_3)$ denotes the same vector as $(x_1,x_2,x_3,x_4)$
+in Sections~1--3. Use
+$R=173G+4338\,hh^\top$, where $h$ is supported with entries one at
+$3,9,13$ in the first block and is zero in the second. Put
+$z=x_0+\mathrm i x_1$, $\rho^2=x_2^2+x_3^2$. For each row define
+a complex cubic linear in $A$ by
+\[
+   W_{a,i,b,c,e}=z^b\bar z^c\rho^e
+       \sum_{k=0}^2 C_{ak}\,d_i(A_k),\qquad
+   C=\begin{pmatrix}1&\mathrm i&-1\\2&0&2\\1&-\mathrm i&-1\end{pmatrix},
+\]
+\[
+ d_0(v)=v_0-\mathrm i v_1,\qquad d_1(v)=v_0+\mathrm i v_1,\qquad
+ d_2(v)=2(x_2v_2+x_3v_3)/\rho .
+\]
+Every label has $b+c+e=3$, and $e$ is odd precisely for $i=2$.
+Cancel $\rho$ before evaluation, including on $\rho=0$. Define
+$A^\top B(x)A$ as the sum of $W^*RW$ over the two blocks.
+Writing $W=F(x)A$ specifies $B=\sum\operatorname{Re}(F^*RF)$.
+
+The following finite identities specify the checks behind this formula.
+They can be verified by coefficient arithmetic using the supplied arrays.
+\begin{center}
+\begin{tabular}{lr}
+\textbf{Check}&\textbf{Count}\\ \hline
+Positive leading principal minors of $R$ & $14+11$\\
+Symmetry and equality within block index $k+l$ & $12^2\cdot84$\\
+Coefficients of the pure-power response in $(u,x)$ & $84^2$
+\end{tabular}
+\end{center}
+For the first check eliminate with the update
+$a'_{ij}=(a_{kk}a_{ij}-a_{ik}a_{kj})/d$, where $d$ is the preceding
+pivot, initially one. All divisions are exact and all pivots positive.
+Splitting the complex vectors into real and imaginary parts proves
+the first property of $B$. For the second, compare each block with
+the block at $(\min(j,2),j-\min(j,2))$ for $j=k+l$.
+
+For the last check write $u=(u',u'')$ and $x=(x',x'')$ in pairs.
+Set $A_k=\binom2k u_0^{2-k}u_1^k u$ and substitute in $A^\top B(x)A$.
+The result is the polynomial
+\[
+ K(r(u'),r(x'),u'\cdot x',r(x''),u''\cdot x'')
+\]
+with the 21 coefficients in \texttt{Plane.ker}. The verifier expands this
+expression and compares all coefficients with the Gram construction.
+The Hessian of $(u\cdot x)^6$ contributes the additional factor $30$.
+Lean verifies the square decompositions and the response as polynomial
+identities over the reals without reading the JSON file.
+
+\section{A finite average and the correction}
+Identify $\R^4$ with the quaternions. Independently choose $s,t$ from
+the 26 nonzero vectors in $\{-1,0,1\}^3$, normalized to length one
+and viewed as pure quaternions. Give each point weight $40,32,27$
+according as its support has size $1,2,3$, then divide by $840$.
+The map $Jx=sxt$ is a symmetric orthogonal involution with two
+eigenspaces of dimension two. Indeed left and right unit factors can
+rotate $s,t$ separately to $\mathrm i$, where the assertion follows
+by inspection. Use an orthonormal frame taking the negative eigenspace
+to the first plane. Apply $\mathcal T$ to the Hessian section in this
+frame, evaluating at the transformed $x$. Denote the weighted average
+by $\mathcal A p$. Lemma~\ref{binary} and positivity of the weights
+give $\mathcal A p\in\sos$ for convex $p$.
+
+Put $U=r(u), X=r(x), D=u\cdot x$ and
+$(a,b,c)=(Ju\cdot u,Jx\cdot x,Ju\cdot x)$. The projections are
+$(I\mp J)/2$. On $p_u(x)=(u\cdot x)^6$ we get
+\begin{align*}
+ \mathcal A p_u(x)
+ &=30\,\E K\left(\tfrac{U-a}2,\tfrac{X-b}2,\tfrac{D-c}2,
+                   \tfrac{X+b}2,\tfrac{D+c}2\right)\\
+ &=64\cdot73131075 D^6-3920560(UX)^3\\
+ &\quad -176566804(UX)^2(4D^2-UX).
+\end{align*}
+Here are details for reproducing the second equality. Odd moments
+vanish. For $2j\le6$, the moment of a product of $2j$ linear forms
+in $s$ is the sum over pairings of their dot products divided by
+$3\cdot5\cdots(2j+1)$. Expansion on coordinate monomials verifies
+this rule for the stated weights. For fixed $t$ the three coefficient
+vectors of $a,b,c$ as functions of $s$ have Gram matrix
+\[
+ \begin{pmatrix}
+ U^2&2D^2-UX+2h^2&UD\\
+ 2D^2-UX+2h^2&X^2&XD\\
+ UD&XD&UX-h^2
+ \end{pmatrix},\qquad h=(ut)\cdot x .
+\]
+This follows by quaternion multiplication. Replace $h^{2j}$ by
+$(UX-D^2)^j/(2j+1)$ using the same rule for $t$. The routine
+\texttt{contract} performs exactly these two expansions.
+
+Now $M(p_u)=120U^3$ and $L_{p_u}(x,x)=720U^2D^2$. Sixth powers span
+the sextics by polarization. Linearity therefore gives
+\[
+ \mathcal A p(x)=64\big(73131075\,p(x)-784112\,m(p)X^3\big)
+ -\frac{176566804}{180}X^2\big(L_p(x,x)-\tfrac32 M(p)X\big).
+\]
+Equation~\eqref{balance} removes the last term and proves
+\eqref{margin}. Adding back the nonnegative multiple of $r^3$ and
+undoing the linear substitutions proves Theorem~\ref{main}.\hfill$\square$
+
+\section{Verification and scope}
+The Lean project uses Lean 4.35.0 and Mathlib v4.35.0. Its public
+namespace is \texttt{ConvexSextic46}. The declaration
+\texttt{convex\_sextic4\_sos\_explicit} states the existential
+polynomial identity with just homogeneity and convexity as hypotheses.
+The balanced conclusion is \texttt{Plane.corrected\_sos}.
+The proof uses classical choice, propositional extensionality and
+quotient soundness. No numerical solver is required.
+
+The independent Python checks concern the finite algebra. These include
+the five-point product formula, the Hankel block equalities, both
+Gram matrices and the two spherical moments. An additional evaluation
+at one pair of integer vectors sums all 676 frames directly. The
+general identity comes from the coefficient calculation. The
+separation argument and the existence of balanced coordinates are
+proved in Lean.
+
+\subsection*{AI-Assistance Disclosure}
+Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.
+
+\begingroup\small
+\begin{thebibliography}{11}
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{ap} A. A. Ahmadi and P. A. Parrilo.
+A complete characterization of the gap between convexity and
+SOS-convexity. \emph{SIAM J. Optim.} 23 (2013), 811--833.
+\bibitem{vol} G. Blekherman. There are significantly more nonnegative
+polynomials than sums of squares. \emph{Israel J. Math.} 153 (2006), 355--380.
+\bibitem{convex} G. Blekherman. Convex forms that are not sums of squares.
+\href{https://arxiv.org/abs/0910.0656}{arXiv:0910.0656} (2009).
+\bibitem{geometry} G. Blekherman. Nonnegative polynomials and sums of squares.
+\emph{J. Amer. Math. Soc.} 25 (2012), 617--635.
+\bibitem{CLR} M. D. Choi, T.-Y. Lam and B. Reznick.
+Real zeros of positive semidefinite forms. I.
+\emph{Math. Z.} 171 (1980), 1--26.
+\bibitem{ek} B. El Khadir. On sum of squares representation of convex forms
+and generalized Cauchy--Schwarz inequalities.
+\emph{SIAM J. Appl. Algebra Geom.} 4 (2020), 377--400.
+\href{https://doi.org/10.1137/19M1287584}{doi:10.1137/19M1287584}.
+\bibitem{hilbert} D. Hilbert. \"Uber die Darstellung definiter Formen als
+Summe von Formenquadraten. \emph{Math. Ann.} 32 (1888), 342--350.
+\bibitem{companion} K. Kim. Sums of squares for convex quinary quartics
+and ternary octics. \href{https://doi.org/10.5281/zenodo.25673474}{doi:10.5281/zenodo.25673474}
+(2026). \texttt{convex-forms-sos-54-38-lean4-v1}.
+\bibitem{mw} Y. Mao and J. Wang. Every convex ternary sextic is a sum
+of squares. \href{https://arxiv.org/abs/2612.18636}{arXiv:2612.18636}
+(2026), Remark 6.2.
+\bibitem{saunderson} J. Saunderson. A convex form that is not a sum of squares.
+\emph{Math. Oper. Res.} 48 (2023), 569--582.
+\href{https://arxiv.org/abs/2105.08432}{arXiv:2105.08432}.
+\bibitem{Z} W. Zhu, J. Wei, K. Zou and P. Nie.
+Convex Ternary Sextics and a Counterexample to Blekherman's Conjecture 7.3.
+\url{https://github.com/erenup/convex-ternary-sextics-sos} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
