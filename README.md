@@ -99,6 +99,8 @@ The Lean and Python code, build files and coefficient data are licensed under
 the [MIT License](LICENSE). The manuscript, including its LaTeX source and PDF,
 and the documentation are licensed under [CC BY 4.0](LICENSE-PAPER).
 
+If you build on these results, please cite this release and let us know: https://thebenchmarque.com/karma-research#krForm
+
 ## Rebuilding the paper and checking the archive
 
 To rebuild the paper, run `cd paper && pdflatex main.tex && pdflatex main.tex`.
