@@ -69,7 +69,6 @@ theorem convex_sextic4_sos_explicit (f : MvPolynomial (Fin 4) ℝ) (hf : f.IsHom
 `AxiomCheck.lean` restates it with the two hypotheses and prints the
 axiom dependencies of all 468 named source declarations and the independent restatement.
 Only `propext`, `Classical.choice` and `Quot.sound` are needed.
-Neither Python nor a numerical optimizer is part of the Lean proof.
 
 | Module | Role |
 | --- | --- |
